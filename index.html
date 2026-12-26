@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificación de Proyectos en Madre de Dios</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #f0f7f0; color: #222; }
+header { background: #0a6b3c; color: white; padding: 25px; text-align: center; }
+header h1 { margin: 0; }
+header p { margin: 5px 0 0; }
+.container { padding: 20px; max-width: 900px; margin: auto; }
+.buscador { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ccc; font-size: 16px; margin-bottom: 20px; }
+.card { background: white; padding: 18px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.en-proceso { color: #b77900; font-weight: bold; }
+.terminado { color: #0a6b3c; font-weight: bold; }
+button { background: #0a6b3c; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; }
+footer { text-align: center; padding: 20px; color: #555; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Verificación de Proyectos en Madre de Dios</h1>
+<p>Proyectos en proceso y terminados en Tambopata, Las Piedras y toda la región</p>
+</header>
+
+<div class="container">
+<input class="buscador" type="text" id="buscar" placeholder="Buscar por nombre, distrito o estado... Ej: Las Piedras" onkeyup="filtrar()">
+
+<div class="card">
+<h3>Mejoramiento de camino vecinal Centro Pastora - Tres Islas</h3>
+<p><b>Distrito:</b> Tambopata | <b>Estado:</b> <span class="en-proceso">EN PROCESO</span></p>
+<p>Mejoramiento de la carretera para conectar comunidades.</p>
+<button onclick="alert('CUI: Buscalo en Invierte.pe para ver su avance')">Ver avance</button>
+</div>
+
+<div class="card">
+<h3>Centro de Salud Salvación - Manu</h3>
+<p><b>Distrito:</b> Manu | <b>Estado:</b> <span class="en-proceso">EN PROCESO</span></p>
+<p>Mejoramiento y ampliación de los servicios de salud.</p>
+<button onclick="alert('CUI: Buscalo en Invierte.pe para ver su avance')">Ver avance</button>
+</div>
+
+<div class="card">
+<h3>Internet para 82 centros poblados de Madre de Dios</h3>
+<p><b>Distrito:</b> Toda la región | <b>Estado:</b> <span class="en-proceso">EN PROCESO</span></p>
+<p>Internet de alta velocidad para 85 colegios y 59 centros de salud.</p>
+<button onclick="alert('Proyecto MTC - Proyectos Selva')">Ver avance</button>
+</div>
+
+<div class="card">
+<h3>Ejemplo de Proyecto Terminado</h3>
+<p><b>Distrito:</b> Las Piedras | <b>Estado:</b> <span class="terminado">TERMINADO</span></p>
+<p>Aquí vas a poner los proyectos que ya terminaron y están en funcionamiento.</p>
+<button onclick="alert('Ya está terminado y en uso')">Ver avance</button>
+</div>
+
+</div>
+
+<footer>Hecho en Madre de Dios | Datos de Invierte.pe, GOREMAD y Municipalidades</footer>
+
+<script>
+function filtrar() {
+  let texto = document.getElementById('buscar').value.toLowerCase();
+  let cards = document.getElementsByClassName('card');
+  for (let i = 0; i < cards.length; i++) {
+    let card = cards[i];
+    if (card.innerText.toLowerCase().includes(texto)) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  }
+}
+</script>
+
+</body>
+</html>
